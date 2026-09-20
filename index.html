@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portfolio | Lead Roblox Developer</title>
+<title>Portfolio</title>
 <style>
   body{
     margin:0;
@@ -127,7 +127,6 @@
     font-size:12px;
     color:#555;
     overflow:hidden;
-    background:#fafafa;
   }
 
   .image-slot img{
@@ -135,6 +134,17 @@
     height:100%;
     object-fit:cover;
     display:block;
+  }
+
+  pre{
+    background:#f4f4f4;
+    border:1px solid #ccc;
+    padding:10px;
+    font-family:"Courier New", Courier, monospace;
+    font-size:12px;
+    overflow-x:auto;
+    white-space:pre-wrap;
+    margin:8px 0 12px;
   }
 
   @media (max-width:600px){
@@ -152,11 +162,11 @@
 <div class="page">
 
   <h1>[ Spazz ]</h1>
-  <p class="subtitle">Lead Roblox Developer / Systems Architect</p>
+  <p class="subtitle">Roblox Developer</p>
   <p class="contact">
     [ <a href="mailto:propilot137@gmail.com">propilot137@gmail.com</a> ] &nbsp;|&nbsp; 
     [ Discord: @backdoor.3xx ] &nbsp;|&nbsp; 
-    [ <a href="https://www.roblox.com/users/23668697/profile" target="_blank">Roblox Profile</a> ]
+    [ <a href="https://www.roblox.com/users/23668697/profile" target="_blank">Roblox User: ilikefartincheese(UID 23668697)</a> ]
   </p>
 
   <hr>
@@ -188,73 +198,131 @@
     </tr>
     <tr>
       <td>Rojo / Git</td>
-      <td>Workflow integration</td>
+      <td>system integration</td>
     </tr>
   </table>
 
   <h2>Frameworks &amp; Systems</h2>
   <ul>
-    <li>Knit — single-script architecture separating client controllers and server services</li>
-    <li>ProfileService — session locking and data security handling</li>
-    <li>Helicopter Blizzard System &amp; Custom Flight Dynamics</li>
-    <li>Kronos USAR Telemetry &amp; Rescue Systems</li>
-    <li>GoodSignal / FastSignal thread management</li>
+    <li>Knit — used for structuring client/server Roblox projects</li>
+    <li>ProfileService — session locking and data handling</li>
+    <li>Helicopter Blizzard System</li>
+    <li>Kronos USAR system</li>
   </ul>
 
-  <h2>How I Code</h2>
-  <p>I heavily utilize the Knit framework because it simplifies single-script architecture, separating client controllers and server services while automating communication without needing manual RemoteEvent setups. I write readable, organized, and completely un-obfuscated code with clear modular file structures. I don't use unnecessary unoptimized legacy scripts or third-party bloat. Instead, I strip out what isn't needed, enforce zero client trust, fix performance bottlenecks, and guarantee network calls remain clean under heavy server loads.</p>
+  <h2>What I Focus On</h2>
+  <p>Frontend and backend development, integration between systems, networking, and security. Most of this work has gone into large Roblox simulation projects where things need to hold up under real use.</p>
 
-  <h2>Technical Documentation & Architecture</h2>
+  <h2>How I Code</h2>
+  <p>I heavily utilize the Knit framework because it simplifies single script architecture, separating client controllers and server services while automating communication without needing manual RemoteEvent setups. Unlike some developers who make messy, scattered, or obfuscated scripts, I write readable, organized code with clear file structures so any team member can easily understand and build upon it. I don't use unnecessary unoptimized legacy scripts or third party bloat. Instead, I strip out what isn't needed, fix performance issues, and make sure network calls are clean so the game runs smoothly even with a lot of players. Whether I'm setting up backend data, game security, Discord bots, or engineering custom external integrations in Python and JavaScript, I write good code that works.</p>
+
+  <h2>Technical Documentation &amp; Architecture Spec</h2>
   <p class="code-link">
-    <strong>Deep System Architecture Breakdown:</strong><br>
-    <a href="PASTE_YOUR_GOOGLE_DOC_LINK_HERE" target="_blank">View Technical Architecture Document (Google Doc) ↗</a>
+    <strong>Technical Architecture Document:</strong><br>
+    <a href="PASTE_YOUR_GOOGLE_DOC_LINK_HERE" target="_blank">View Technical Documentation &amp; Knit Framework Analysis (Google Doc) ↗</a>
   </p>
-  <p>Contains complete technical walkthroughs covering flight telemetry, physics network ownership checks, signal event decoupling, and server-authoritative logic.</p>
+  <p>Includes an in-depth breakdown covering why I utilize Knit for modular client-server communication, custom signal management, zero-client-trust security models, and memory optimization in large-scale simulation environments.</p>
+
+  <h2>Code Architecture &amp; Repositories</h2>
+  <p class="code-link">Official Code Repositories &amp; GitHub: <a href="https://github.com/MeesJ/roblox-scripts" target="_blank">github.com/roblox-scripts</a></p>
+  
+  <p>Below is a visual example of how Knit services are defined to manage clean client-server state transitions and prevent exploitable remote calls:</p>
+
+  <div class="image-row">
+    <div class="image-slot" style="max-width:100%; flex:1 1 100%; aspect-ratio:16/9;">
+      <img src="https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/optimized/4X/7/8/a/78a03435bdc58c0df66d39f032e5ea910fc31149_2_690x460.png" alt="Knit Framework Service Architecture Code Example">
+    </div>
+  </div>
+
+  <p><strong>Example: Server-Validated Knit Service Structure</strong></p>
+  <pre>
+-- Strict server-side validation structure using Knit
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Knit = require(ReplicatedStorage.Packages.Knit)
+
+local DailyRewardService = Knit.CreateService({
+    Name = "DailyRewardService",
+    Client = {},
+})
+
+-- Server-side method with rate-limiting & authorization validation
+function DailyRewardService.Client:ClaimReward(player)
+    if not self.Server:CanClaim(player) then
+        return false, "Cooldown Active"
+    end
+    return self.Server:GrantReward(player)
+end
+
+function DailyRewardService:KnitStart()
+    -- Service initialization logic
+end
+
+return DailyRewardService
+  </pre>
 
   <h2>Projects</h2>
 
   <div class="project">
     <div class="project-title">Lackland Air Force Base Game</div>
     <div class="project-status">V2 in development</div>
-    <p>Solo developed USAF military simulation covering frontend, backend, avionics state synchronization, and core gameplay systems. Adapted pre-existing framework by stripping unnecessary features and heavily refactoring the codebase to meet project specs.</p>
+    <p>Initially collaborated with a developer who handled building and modeling before they quit Roblox, then solo developed the project into a USAF theme simulation game covering frontend, backend, and core gameplay systems. Adapted a pre-existing framework by stripping unnecessary features and heavily refactoring the codebase to meet project specs. Custom configured atmospheric lighting and map elements (map, terrain, and UI designed were not made by me).</p>
     <div class="image-row">
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_1.jpg" alt="USAF game — map overview">
+        <img src="usaf.jpg" alt="USAF game — map overview">
       </div>
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_2.jpg" alt="USAF game — gameplay mechanics">
+        <img src="bmt.png" alt="USAF game — gameplay mechanics">
       </div>
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_3.jpg" alt="USAF game — atmospheric lighting">
+        <img src="ex.jpg" alt="USAF game — atmospheric lighting">
       </div>
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_4.jpg" alt="USAF game — flight line">
+        <img src="frontg.jpg" alt="USAF game — gate system">
+      </div>
+      <div class="image-slot">
+        <img src="airf.png" alt="USAF game — airfield view">
       </div>
     </div>
   </div>
 
   <div class="project">
     <div class="project-title">Discord Bots for Military Communities</div>
-    <p>Custom built Discord bots and system automation for military servers, along with moderation and community management for large military affiliated groups. Features created include automated document formatting and dispatch for Air Force MAJCOM servers.</p>
+    <p>Custom built Discord bots and system automation for military servers, along with moderation and community management for large military affiliated groups. Features created include automated document formatting and dispatch for Air Force MAJCOM servers (such as rules, chain of command, and official documentation), standardized ban and unban templates, and administrative server management commands.</p>
     <div class="image-row">
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_5.png" alt="Bot — admin dashboard">
+        <img src="IMG_0353.png" alt="Bot — admin dashboard">
       </div>
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_6.png" alt="Bot — command execution">
+        <img src="IMG_0354.png" alt="Bot — command execution">
+      </div>
+      <div class="image-slot">
+        <img src="IMG_0355.png" alt="Bot — automated dispatch">
       </div>
     </div>
   </div>
 
   <div class="project">
     <div class="project-title">Lighting Design</div>
-    <p>Atmospheric and realistic lighting configurations designed for USM, USAF, and simulator projects on Roblox.</p>
+    <p>Lighting design work for military and simulator Roblox games. Below are my works of atmospheric lighting created for a simulator project, alongside the lighting work featured in the Lackland Air Force Base screenshots above:</p>
     <div class="image-row">
       <div class="image-slot">
-        <img src="https://i.imgur.com/YOUR_IMAGE_ID_7.png" alt="Lighting — scene 1">
+        <img src="pe80ux.png" alt="Lighting — scene 1">
       </div>
       <div class="image-slot">
-        <img src="https://imgur.com/qizRNAn" alt="Lighting — scene 2">
+        <img src="1d8.jpg" alt="Lighting — scene 2">
+      </div>
+      <div class="image-slot">
+        <img src="8bcc.png" alt="Lighting — scene 3">
+      </div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-title">UI Work</div>
+    <p>Not an advanced UI designer, but able to create clean, functional interfaces when a project needs it. Here are some UI works I made myself:</p>
+    <div class="image-row">
+      <div class="image-slot">
+        <img src="frontg.jpg" alt="UI example 1">
       </div>
     </div>
   </div>
