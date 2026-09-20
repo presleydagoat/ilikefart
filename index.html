@@ -127,6 +127,7 @@
     font-size:12px;
     color:#555;
     overflow:hidden;
+    cursor:pointer;
   }
 
   .image-slot img{
@@ -145,6 +146,76 @@
     overflow-x:auto;
     white-space:pre-wrap;
     margin:8px 0 12px;
+  }
+
+  /* Lightbox Styles */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    overflow: auto;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  .lightbox-overlay.active {
+    display: flex;
+  }
+
+  .lightbox-content-wrapper {
+    position: relative;
+    max-width: 90vw;
+    max-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .lightbox-img {
+    max-width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border: 2px solid #ffffff;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    cursor: zoom-in;
+    transition: transform 0.25s ease;
+  }
+
+  .lightbox-img.zoomed {
+    transform: scale(2);
+    cursor: zoom-out;
+  }
+
+  .lightbox-close {
+    position: fixed;
+    top: 20px;
+    right: 25px;
+    background: #ff2222;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    user-select: none;
+    z-index: 10000;
+  }
+
+  .lightbox-close:hover {
+    background: #cc0000;
   }
 
   @media (max-width:600px){
@@ -332,6 +403,57 @@ return DailyRewardService
   </div>
 
 </div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox-overlay" id="lightbox">
+  <div class="lightbox-close" id="lightbox-close">✕</div>
+  <div class="lightbox-content-wrapper">
+    <img src="" alt="Enlarged view" class="lightbox-img" id="lightbox-img">
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    // Attach click triggers to all images across all sections
+    document.querySelectorAll('.image-slot img').forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.stopPropagation();
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || 'Enlarged Image';
+        lightboxImg.classList.remove('zoomed');
+        lightbox.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent scrolling background
+      });
+    });
+
+    // Toggle zoom on image click
+    lightboxImg.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lightboxImg.classList.toggle('zoomed');
+    });
+
+    // Close lightbox functions
+    const closeLightbox = () => {
+      lightbox.classList.remove('active');
+      lightboxImg.classList.remove('zoomed');
+      document.body.style.overflow = ''; // Restore scrolling
+    };
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', closeLightbox);
+
+    // Escape key shortcut to close
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
