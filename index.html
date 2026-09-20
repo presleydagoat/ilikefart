@@ -232,33 +232,23 @@
 
   <div class="image-row">
     <div class="image-slot" style="max-width:100%; flex:1 1 100%; aspect-ratio:16/9;">
-      <img src="https://i.imgur.com/YOUR_IMAGE_ID.png" alt="Knit Framework Service Architecture Code Example">
+      <img src="https://i.imgur.com/6JFWdt2.png" alt="Knit Framework Service Architecture Code Example">
     </div>
   </div>
 
   <p><strong>Example: Server-Validated Knit Service Structure</strong></p>
   <pre>
--- Strict server-side validation structure using Knit
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Knit = require(ReplicatedStorage.Packages.Knit)
-
-local DailyRewardService = Knit.CreateService({
-    Name = "DailyRewardService",
-    Client = {},
-})
-
--- Server-side method with rate-limiting & authorization validation
+local DailyRewardService = Knit.CreateService({Name = "DailyRewardService", Client = {},})
 function DailyRewardService.Client:ClaimReward(player)
     if not self.Server:CanClaim(player) then
         return false, "Cooldown Active"
     end
     return self.Server:GrantReward(player)
 end
-
 function DailyRewardService:KnitStart()
-    -- Service initialization logic
 end
-
 return DailyRewardService
   </pre>
 
@@ -334,7 +324,6 @@ return DailyRewardService
         <img src="https://i.imgur.com/nmqlnDq.png" alt="UI 3">
       </div>
         <img src="https://i.imgur.com/Qguy6ij.png" alt="UI 4">
-      
     </div>
   </div>
 
